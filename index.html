@@ -1,42 +1,45 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GabaaLink Ethiopia | National Digital Marketplace</title>
-<meta name="description" content="GabaaLink Ethiopia connects buyers and sellers nationwide. Discover real estate, vehicles, coffee, agricultural products and more.">
+<title>GabaaLink Ethiopia | National Marketplace</title>
+<meta name="description" content="Ethiopia's national digital marketplace connecting buyers and sellers.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f7f5;color:#19332a}
 header{background:#064b38;color:white;padding:18px 6%}
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:24px;font-weight:800}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:800}
 nav a{color:white;text-decoration:none;margin:7px;font-size:14px}
-.hero{background:linear-gradient(120deg,#064b38,#13865e);color:white;padding:65px 7%}
-.hero h1{font-size:40px;max-width:650px;margin-bottom:12px}
-.hero p{line-height:1.7;max-width:650px}
-.search{display:flex;gap:8px;max-width:650px;flex-wrap:wrap;margin-top:25px}
+.hero{background:linear-gradient(120deg,#064b38,#13865e);color:white;padding:55px 7%}
+.hero h1{font-size:36px;max-width:650px}
+.hero p{line-height:1.7}
+.search{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 input,select,textarea{padding:13px;border:1px solid #d5ded8;border-radius:7px;font-size:15px;width:100%;margin:7px 0}
 .search input{flex:1;min-width:180px}
-button{background:#eab23e;border:0;border-radius:7px;padding:13px 20px;font-weight:bold;cursor:pointer}
-section{padding:35px 6%}
+button{background:#eab23e;border:0;border-radius:7px;padding:13px 18px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+section{padding:32px 6%}
 h2{color:#07563e}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:13px}
-.cat{background:white;border:1px solid #e1e9e3;border-radius:12px;padding:20px 8px;text-align:center;cursor:pointer}
-.cat strong{display:block;font-size:17px;margin-top:8px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+.cat{background:white;border:1px solid #e1e9e3;border-radius:12px;padding:18px 8px;text-align:center;cursor:pointer}
+.cat strong{display:block;margin-top:8px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .card{background:white;padding:17px;border-radius:12px;box-shadow:0 3px 13px #0000000c}
-.pic{height:130px;background:#e8f2ec;border-radius:9px;display:grid;place-items:center;font-size:55px}
+.pic{height:110px;background:#e8f2ec;border-radius:9px;display:grid;place-items:center;font-size:48px}
 .tag{background:#e4f3e9;color:#08724d;padding:5px 9px;border-radius:20px;font-size:12px}
 .price{font-weight:bold;color:#08724d}
-.area{color:#687970;font-size:14px}
-.formbox{background:white;padding:23px;border-radius:12px;max-width:650px}
-.small{font-size:13px;line-height:1.7;color:#65766c}
-footer{background:#073c2e;color:white;text-align:center;padding:30px}
+.area,.small{color:#687970;font-size:13px;line-height:1.7}
+.formbox{background:white;padding:22px;border-radius:12px;max-width:650px}
+.status{padding:12px;border-radius:8px;background:#e8f2ec;margin:12px 0}
+footer{background:#073c2e;color:white;text-align:center;padding:28px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -53,77 +56,42 @@ footer{background:#073c2e;color:white;text-align:center;padding:30px}
 
 <div class="hero" id="home">
 <h1>Ethiopia's National Digital Marketplace</h1>
-<p>Connecting buyers and sellers across Ethiopia. Discover properties, vehicles, agricultural products, coffee, livestock, machinery and more.</p>
+<p>One marketplace connecting buyers and sellers across Ethiopia. Find houses, land, vehicles, coffee, agricultural products, livestock, machinery and more.</p>
 <div class="search">
-<input id="search" placeholder="Search houses, cars, coffee, products...">
+<input id="search" placeholder="Search houses, cars, coffee and products...">
 <button onclick="searchItems()">Search</button>
+<button onclick="loadListings()">Show All</button>
 </div>
 </div>
 
 <section id="categories">
 <h2>Explore Categories</h2>
 <div class="categories">
-<div class="cat" onclick="filter('Real Estate')">🏠<strong>Real Estate</strong></div>
-<div class="cat" onclick="filter('Land')">🌳<strong>Land</strong></div>
-<div class="cat" onclick="filter('Vehicles')">🚗<strong>Vehicles</strong></div>
-<div class="cat" onclick="filter('Coffee')">☕<strong>Coffee</strong></div>
-<div class="cat" onclick="filter('Agriculture')">🌾<strong>Agriculture</strong></div>
-<div class="cat" onclick="filter('Livestock')">🐄<strong>Livestock</strong></div>
-<div class="cat" onclick="filter('Machinery')">⚙️<strong>Machinery</strong></div>
-<div class="cat" onclick="filter('Other')">🛍️<strong>Other Goods</strong></div>
+<div class="cat" onclick="filterItems('Real Estate')">🏠<strong>Real Estate</strong></div>
+<div class="cat" onclick="filterItems('Land')">🌳<strong>Land</strong></div>
+<div class="cat" onclick="filterItems('Vehicles')">🚗<strong>Vehicles</strong></div>
+<div class="cat" onclick="filterItems('Coffee')">☕<strong>Coffee</strong></div>
+<div class="cat" onclick="filterItems('Agriculture')">🌾<strong>Agriculture</strong></div>
+<div class="cat" onclick="filterItems('Livestock')">🐄<strong>Livestock</strong></div>
+<div class="cat" onclick="filterItems('Machinery')">⚙️<strong>Machinery</strong></div>
+<div class="cat" onclick="filterItems('Other')">🛍️<strong>Other Goods</strong></div>
 </div>
 </section>
 
 <section id="listings">
 <h2>Marketplace Listings</h2>
-<p class="small">Sample listings for demonstration.</p>
-<div class="products" id="products">
-
-<div class="card" data-cat="Real Estate">
-<div class="pic">🏠</div>
-<h3>House for Sale</h3>
-<span class="tag">Real Estate</span>
-<p class="area">📍 Addis Ababa – General Area</p>
-<p class="price">Price: Negotiable</p>
-<button onclick="contact()">Request Contact</button>
-</div>
-
-<div class="card" data-cat="Vehicles">
-<div class="pic">🚙</div>
-<h3>Vehicle for Sale</h3>
-<span class="tag">Vehicles</span>
-<p class="area">📍 Oromia – General Area</p>
-<p class="price">Price: Negotiable</p>
-<button onclick="contact()">Request Contact</button>
-</div>
-
-<div class="card" data-cat="Coffee">
-<div class="pic">☕</div>
-<h3>Guji Coffee – Wholesale</h3>
-<span class="tag">Coffee</span>
-<p class="area">📍 Guji – General Area</p>
-<p class="price">Price: Negotiable</p>
-<button onclick="contact()">Request Contact</button>
-</div>
-
-<div class="card" data-cat="Agriculture">
-<div class="pic">🌾</div>
-<h3>Agricultural Products</h3>
-<span class="tag">Agriculture</span>
-<p class="area">📍 Ethiopia – General Area</p>
-<p class="price">Price: Negotiable</p>
-<button onclick="contact()">Request Contact</button>
-</div>
-
-</div>
+<p class="small">Approved listings from across Ethiopia.</p>
+<div id="message" class="status">Connecting to GabaaLink...</div>
+<div class="products" id="products"></div>
 </section>
 
 <section id="post">
 <h2>Post Your Listing – Free</h2>
 <div class="formbox">
-<form onsubmit="addListing(event)">
+<form id="listingForm">
+
 <label>Product or Property Name</label>
-<input id="title" required placeholder="Example: House for Sale">
+<input id="title" required maxlength="120" placeholder="Example: House for Sale">
 
 <label>Category</label>
 <select id="category">
@@ -134,32 +102,48 @@ footer{background:#073c2e;color:white;text-align:center;padding:30px}
 <option>Agriculture</option>
 <option>Livestock</option>
 <option>Machinery</option>
+<option>Construction Materials</option>
+<option>Electronics</option>
+<option>Furniture</option>
 <option>Other</option>
 </select>
 
-<label>General Location Only</label>
-<input id="location" required placeholder="Example: Bule Hora">
+<label>Listing Type</label>
+<select id="listingType">
+<option value="sale">For Sale</option>
+<option value="rent">For Rent</option>
+<option value="wholesale">Wholesale</option>
+</select>
 
-<label>Asking Price</label>
-<input id="price" placeholder="Example: 2,000,000 ETB">
+<label>General Location Only</label>
+<input id="location" required maxlength="100" placeholder="Example: Bule Hora, Guji">
+
+<label>Asking Price (ETB)</label>
+<input id="price" type="number" min="0" placeholder="Enter price or leave blank">
+
+<label>Quantity</label>
+<input id="quantity" maxlength="100" placeholder="Example: 500 bags">
 
 <label>Description</label>
-<textarea id="description" rows="4" placeholder="Describe your product or property..."></textarea>
+<textarea id="description" rows="4" maxlength="1500" placeholder="Describe your product or property..."></textarea>
 
-<button type="submit">Publish Listing</button>
+<button id="submitButton" type="submit">Submit Listing</button>
 </form>
-<p class="small">Do not publish your exact home address, GPS location, phone number or identity documents. Protect your private information.</p>
+
+<p class="small">
+Listings are submitted for review before public display. Never enter your exact home address, GPS coordinates, phone number, passwords or identity documents here.
+</p>
 </div>
 </section>
 
 <section>
 <h2>How GabaaLink Works</h2>
-<p>1. Sellers publish listings for free.</p>
-<p>2. Buyers browse listings and submit buying requests for free.</p>
-<p>3. A contact fee, if applicable, is shown clearly before payment.</p>
-<p>4. Buyers and sellers connect directly and negotiate.</p>
-<p>5. The platform does not charge a sales commission.</p>
-<p class="small">Direct contact, payment and secure account services require a backend system and are not active in this demonstration.</p>
+<p>1. Sellers submit listings for free.</p>
+<p>2. Listings are reviewed before publication.</p>
+<p>3. Buyers browse approved listings.</p>
+<p>4. Buyers and sellers negotiate directly.</p>
+<p>5. No final-sale commission is charged by the platform.</p>
+<p class="small">Accounts, contact requests, payments and identity verification are not yet active.</p>
 </section>
 
 <footer>
@@ -170,44 +154,184 @@ footer{background:#073c2e;color:white;text-align:center;padding:30px}
 </footer>
 
 <script>
-function contact(){
-alert("Contact requests will be available after secure account and payment services are implemented.");
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://jkuljmvavbxdzamgpabs.supabase.co";
+
+/* Replace this text with your own Supabase Publishable Key */
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let allListings = [];
+
+function showMessage(message){
+  document.getElementById("message").textContent = message;
 }
 
-function filter(category){
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=(category==="Other" || card.dataset.cat===category)?"block":"none";
-});
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, function(char){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
 }
 
+function getIcon(category){
+  const icons = {
+    "Real Estate":"🏠",
+    "Land":"🌳",
+    "Vehicles":"🚗",
+    "Coffee":"☕",
+    "Agriculture":"🌾",
+    "Livestock":"🐄",
+    "Machinery":"⚙️",
+    "Construction Materials":"🏗️",
+    "Electronics":"📱",
+    "Furniture":"🪑",
+    "Other":"🛍️"
+  };
+  return icons[category] || "🛍️";
+}
+
+/* DISPLAY APPROVED LISTINGS */
+function renderListings(items){
+  const container = document.getElementById("products");
+  container.innerHTML = "";
+
+  if(!items.length){
+    container.innerHTML = "<p>No approved listings found yet.</p>";
+    return;
+  }
+
+  items.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const price = item.asking_price == null
+      ? "Negotiable"
+      : Number(item.asking_price).toLocaleString() + " ETB";
+
+    card.innerHTML = `
+      <div class="pic">${getIcon(item.category)}</div>
+      <h3>${escapeHTML(item.title)}</h3>
+      <span class="tag">${escapeHTML(item.category)}</span>
+      <p class="area">📍 ${escapeHTML(item.general_location)}</p>
+      <p>${escapeHTML(item.listing_type || "sale")}</p>
+      <p class="price">${escapeHTML(price)}</p>
+      <p>${escapeHTML(item.quantity || "")}</p>
+      <p>${escapeHTML(item.description || "")}</p>
+      <p class="small">Seller contact details are not publicly displayed.</p>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+/* LOAD FROM SUPABASE */
+async function loadListings(){
+  showMessage("Loading approved listings...");
+
+  const {data, error} = await db
+    .from("listings")
+    .select("id,title,category,listing_type,description,general_location,asking_price,currency,quantity,created_at")
+    .eq("status","active")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error(error);
+    showMessage("Could not load listings. Check your internet and Supabase settings.");
+    return;
+  }
+
+  allListings = data || [];
+  renderListings(allListings);
+  showMessage(allListings.length + " approved listings available.");
+}
+
+/* CATEGORY FILTER */
+function filterItems(category){
+  const results = allListings.filter(item =>
+    item.category === category
+  );
+
+  renderListings(results);
+  showMessage(results.length + " listings in " + category + ".");
+}
+
+/* SEARCH */
 function searchItems(){
-let q=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
+  const query = document.getElementById("search").value.trim().toLowerCase();
+
+  const results = allListings.filter(item =>
+    [
+      item.title,
+      item.category,
+      item.general_location,
+      item.description,
+      item.quantity
+    ].some(value =>
+      String(value || "").toLowerCase().includes(query)
+    )
+  );
+
+  renderListings(results);
+  showMessage(results.length + " matching listings found.");
+}
+
+/* SUBMIT A NEW LISTING */
+document.getElementById("listingForm").addEventListener("submit", async function(event){
+  event.preventDefault();
+
+  const button = document.getElementById("submitButton");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  const title = document.getElementById("title").value.trim();
+  const category = document.getElementById("category").value;
+  const listingType = document.getElementById("listingType").value;
+  const location = document.getElementById("location").value.trim();
+  const priceValue = document.getElementById("price").value;
+  const quantity = document.getElementById("quantity").value.trim();
+  const description = document.getElementById("description").value.trim();
+
+  const listing = {
+    title: title,
+    category: category,
+    listing_type: listingType,
+    general_location: location,
+    asking_price: priceValue ? Number(priceValue) : null,
+    currency: "ETB",
+    quantity: quantity || null,
+    description: description || null,
+    status: "pending"
+  };
+
+  const {error} = await db
+    .from("listings")
+    .insert([listing]);
+
+  button.disabled = false;
+  button.textContent = "Submit Listing";
+
+  if(error){
+    console.error(error);
+    alert("Listing was not submitted. Check your internet and database settings.");
+    return;
+  }
+
+  this.reset();
+  alert("Your listing was submitted. It will appear publicly after approval.");
 });
-}
 
-function addListing(e){
-e.preventDefault();
-let title=document.getElementById("title").value;
-let category=document.getElementById("category").value;
-let location=document.getElementById("location").value;
-let price=document.getElementById("price").value || "Negotiable";
-let description=document.getElementById("description").value;
-
-let card=document.createElement("div");
-card.className="card";
-card.dataset.cat=category;
-card.innerHTML="<div class='pic'>🛍️</div><h3></h3><span class='tag'></span><p class='area'></p><p class='price'></p><p class='description'></p>";
-card.querySelector("h3").textContent=title;
-card.querySelector(".tag").textContent=category;
-card.querySelector(".area").textContent="📍 "+location;
-card.querySelector(".price").textContent="Price: "+price;
-card.querySelector(".description").textContent=description;
-document.getElementById("products").prepend(card);
-e.target.reset();
-alert("Demo listing added in this browser only. It is not saved to a public database.");
-}
+loadListings();
 </script>
+
 </body>
 </html>
