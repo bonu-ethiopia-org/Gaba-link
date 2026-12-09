@@ -1,1 +1,213 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GabaaLink Ethiopia | National Digital Marketplace</title>
+<meta name="description" content="GabaaLink Ethiopia connects buyers and sellers nationwide. Discover real estate, vehicles, coffee, agricultural products and more.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f5;color:#19332a}
+header{background:#064b38;color:white;padding:18px 6%}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:24px;font-weight:800}
+nav a{color:white;text-decoration:none;margin:7px;font-size:14px}
+.hero{background:linear-gradient(120deg,#064b38,#13865e);color:white;padding:65px 7%}
+.hero h1{font-size:40px;max-width:650px;margin-bottom:12px}
+.hero p{line-height:1.7;max-width:650px}
+.search{display:flex;gap:8px;max-width:650px;flex-wrap:wrap;margin-top:25px}
+input,select,textarea{padding:13px;border:1px solid #d5ded8;border-radius:7px;font-size:15px;width:100%;margin:7px 0}
+.search input{flex:1;min-width:180px}
+button{background:#eab23e;border:0;border-radius:7px;padding:13px 20px;font-weight:bold;cursor:pointer}
+section{padding:35px 6%}
+h2{color:#07563e}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:13px}
+.cat{background:white;border:1px solid #e1e9e3;border-radius:12px;padding:20px 8px;text-align:center;cursor:pointer}
+.cat strong{display:block;font-size:17px;margin-top:8px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:white;padding:17px;border-radius:12px;box-shadow:0 3px 13px #0000000c}
+.pic{height:130px;background:#e8f2ec;border-radius:9px;display:grid;place-items:center;font-size:55px}
+.tag{background:#e4f3e9;color:#08724d;padding:5px 9px;border-radius:20px;font-size:12px}
+.price{font-weight:bold;color:#08724d}
+.area{color:#687970;font-size:14px}
+.formbox{background:white;padding:23px;border-radius:12px;max-width:650px}
+.small{font-size:13px;line-height:1.7;color:#65766c}
+footer{background:#073c2e;color:white;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">🌍 GabaaLink Ethiopia</div>
+<div>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#listings">Marketplace</a>
+<a href="#post">Post Listing</a>
+</div>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Ethiopia's National Digital Marketplace</h1>
+<p>Connecting buyers and sellers across Ethiopia. Discover properties, vehicles, agricultural products, coffee, livestock, machinery and more.</p>
+<div class="search">
+<input id="search" placeholder="Search houses, cars, coffee, products...">
+<button onclick="searchItems()">Search</button>
+</div>
+</div>
+
+<section id="categories">
+<h2>Explore Categories</h2>
+<div class="categories">
+<div class="cat" onclick="filter('Real Estate')">🏠<strong>Real Estate</strong></div>
+<div class="cat" onclick="filter('Land')">🌳<strong>Land</strong></div>
+<div class="cat" onclick="filter('Vehicles')">🚗<strong>Vehicles</strong></div>
+<div class="cat" onclick="filter('Coffee')">☕<strong>Coffee</strong></div>
+<div class="cat" onclick="filter('Agriculture')">🌾<strong>Agriculture</strong></div>
+<div class="cat" onclick="filter('Livestock')">🐄<strong>Livestock</strong></div>
+<div class="cat" onclick="filter('Machinery')">⚙️<strong>Machinery</strong></div>
+<div class="cat" onclick="filter('Other')">🛍️<strong>Other Goods</strong></div>
+</div>
+</section>
+
+<section id="listings">
+<h2>Marketplace Listings</h2>
+<p class="small">Sample listings for demonstration.</p>
+<div class="products" id="products">
+
+<div class="card" data-cat="Real Estate">
+<div class="pic">🏠</div>
+<h3>House for Sale</h3>
+<span class="tag">Real Estate</span>
+<p class="area">📍 Addis Ababa – General Area</p>
+<p class="price">Price: Negotiable</p>
+<button onclick="contact()">Request Contact</button>
+</div>
+
+<div class="card" data-cat="Vehicles">
+<div class="pic">🚙</div>
+<h3>Vehicle for Sale</h3>
+<span class="tag">Vehicles</span>
+<p class="area">📍 Oromia – General Area</p>
+<p class="price">Price: Negotiable</p>
+<button onclick="contact()">Request Contact</button>
+</div>
+
+<div class="card" data-cat="Coffee">
+<div class="pic">☕</div>
+<h3>Guji Coffee – Wholesale</h3>
+<span class="tag">Coffee</span>
+<p class="area">📍 Guji – General Area</p>
+<p class="price">Price: Negotiable</p>
+<button onclick="contact()">Request Contact</button>
+</div>
+
+<div class="card" data-cat="Agriculture">
+<div class="pic">🌾</div>
+<h3>Agricultural Products</h3>
+<span class="tag">Agriculture</span>
+<p class="area">📍 Ethiopia – General Area</p>
+<p class="price">Price: Negotiable</p>
+<button onclick="contact()">Request Contact</button>
+</div>
+
+</div>
+</section>
+
+<section id="post">
+<h2>Post Your Listing – Free</h2>
+<div class="formbox">
+<form onsubmit="addListing(event)">
+<label>Product or Property Name</label>
+<input id="title" required placeholder="Example: House for Sale">
+
+<label>Category</label>
+<select id="category">
+<option>Real Estate</option>
+<option>Land</option>
+<option>Vehicles</option>
+<option>Coffee</option>
+<option>Agriculture</option>
+<option>Livestock</option>
+<option>Machinery</option>
+<option>Other</option>
+</select>
+
+<label>General Location Only</label>
+<input id="location" required placeholder="Example: Bule Hora">
+
+<label>Asking Price</label>
+<input id="price" placeholder="Example: 2,000,000 ETB">
+
+<label>Description</label>
+<textarea id="description" rows="4" placeholder="Describe your product or property..."></textarea>
+
+<button type="submit">Publish Listing</button>
+</form>
+<p class="small">Do not publish your exact home address, GPS location, phone number or identity documents. Protect your private information.</p>
+</div>
+</section>
+
+<section>
+<h2>How GabaaLink Works</h2>
+<p>1. Sellers publish listings for free.</p>
+<p>2. Buyers browse listings and submit buying requests for free.</p>
+<p>3. A contact fee, if applicable, is shown clearly before payment.</p>
+<p>4. Buyers and sellers connect directly and negotiate.</p>
+<p>5. The platform does not charge a sales commission.</p>
+<p class="small">Direct contact, payment and secure account services require a backend system and are not active in this demonstration.</p>
+</section>
+
+<footer>
+<h2 style="color:white">GabaaLink Ethiopia</h2>
+<p>One Marketplace. Endless Opportunities.</p>
+<p>Connecting Ethiopia Nationwide.</p>
+<p>© 2026 GabaaLink Ethiopia</p>
+</footer>
+
+<script>
+function contact(){
+alert("Contact requests will be available after secure account and payment services are implemented.");
+}
+
+function filter(category){
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=(category==="Other" || card.dataset.cat===category)?"block":"none";
+});
+}
+
+function searchItems(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
+});
+}
+
+function addListing(e){
+e.preventDefault();
+let title=document.getElementById("title").value;
+let category=document.getElementById("category").value;
+let location=document.getElementById("location").value;
+let price=document.getElementById("price").value || "Negotiable";
+let description=document.getElementById("description").value;
+
+let card=document.createElement("div");
+card.className="card";
+card.dataset.cat=category;
+card.innerHTML="<div class='pic'>🛍️</div><h3></h3><span class='tag'></span><p class='area'></p><p class='price'></p><p class='description'></p>";
+card.querySelector("h3").textContent=title;
+card.querySelector(".tag").textContent=category;
+card.querySelector(".area").textContent="📍 "+location;
+card.querySelector(".price").textContent="Price: "+price;
+card.querySelector(".description").textContent=description;
+document.getElementById("products").prepend(card);
+e.target.reset();
+alert("Demo listing added in this browser only. It is not saved to a public database.");
+}
+</script>
+</body>
+</html>
